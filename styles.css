@@ -37,12 +37,19 @@ body {
 
 .header {
   text-align: center;
+  display: grid;
+  gap: 6px;
 }
 
 .header h1 {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.subhead {
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
 .eyebrow {
