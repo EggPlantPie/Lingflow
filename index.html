@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RSVP Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <p class="eyebrow">Rapid Serial Visual Presentation</p>
+        <h1>RSVP Reader</h1>
+      </header>
+
+      <section class="input-panel" aria-label="Text input">
+        <label for="textInput">Paste or type your text</label>
+        <textarea
+          id="textInput"
+          rows="6"
+          placeholder="Paste text here to begin reading..."
+        ></textarea>
+      </section>
+
+      <section class="display" aria-label="Reader display">
+        <div id="rsvp" class="rsvp" role="status" aria-live="polite"></div>
+        <p class="helper" id="helperText">Paste or type text to start.</p>
+      </section>
+
+      <section class="controls" aria-label="Playback controls">
+        <button id="playPause" class="primary" type="button">Play</button>
+        <button id="restart" type="button">Restart</button>
+        <div class="control-card">
+          <label for="wpmRange">WPM</label>
+          <input id="wpmRange" type="range" min="100" max="900" step="10" />
+          <input
+            id="wpmNumber"
+            type="number"
+            min="100"
+            max="900"
+            step="10"
+            inputmode="numeric"
+            aria-label="Words per minute"
+          />
+        </div>
+        <div class="control-card">
+          <label for="pauseRange">Sentence pause (x)</label>
+          <input id="pauseRange" type="range" min="1" max="2.5" step="0.1" />
+          <input
+            id="pauseNumber"
+            type="number"
+            min="1"
+            max="2.5"
+            step="0.1"
+            inputmode="decimal"
+            aria-label="Sentence pause multiplier"
+          />
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

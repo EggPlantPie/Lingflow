@@ -1,0 +1,230 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f4f1;
+  --panel: #ffffff;
+  --text: #1f2428;
+  --muted: #66717d;
+  --accent: #ef6f5d;
+  --accent-dark: #d45a4a;
+  --focus: #ffb347;
+  --border: #e2ded7;
+  --shadow: 0 20px 50px rgba(31, 36, 40, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Sora", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #f9f7f4 0%, #f1ede7 40%, #e9e3db 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 32px 20px 40px;
+}
+
+.app {
+  width: min(980px, 100%);
+  display: grid;
+  gap: 24px;
+}
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.input-panel {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 12px;
+}
+
+.input-panel label {
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  min-height: 140px;
+  resize: vertical;
+  background: #fffdf9;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(239, 111, 93, 0.25);
+}
+
+.display {
+  background: linear-gradient(135deg, #ffffff 0%, #fdf8f2 100%);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+}
+
+
+.rsvp {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  min-height: 1.35em;
+  height: 1.35em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+
+.rsvp-word {
+  line-height: 1;
+}
+
+.rsvp-word {
+  display: inline-grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.rsvp-word .before {
+  justify-self: end;
+  text-align: right;
+  min-width: 0.1em;
+}
+
+.rsvp-word .after {
+  justify-self: start;
+  text-align: left;
+  min-width: 0.1em;
+}
+
+.rsvp-word .focal {
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0 0.08em;
+}
+
+.helper {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.controls {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: center;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 35px rgba(31, 36, 40, 0.15);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--accent-dark);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.control-card {
+  display: grid;
+  gap: 8px;
+  background: var(--panel);
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.control-card label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.control-card input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.control-card input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: "Sora", "Segoe UI", sans-serif;
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 20px 16px 32px;
+  }
+
+  .display {
+    padding: 28px 16px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+}
